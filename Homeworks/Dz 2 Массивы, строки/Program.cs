@@ -116,7 +116,41 @@ namespace Dz_2_Массивы__строки
                     "\r\nThat flesh is heir to, 'tis a consummation\r\nDevoutly to be wish'd. To die, to sleep";
                 StringBuilder sb = new StringBuilder();
                 string current_word = "";
-
+                string bad_word = "die";
+                string str = new string('*', bad_word.Length);
+                foreach (char symbol in initial_text)
+                {
+                    if (char.IsLetter(symbol))
+                    {
+                        current_word += symbol;
+                    }
+                    else
+                    {
+                        if (current_word.ToLower() == bad_word.ToLower())
+                        {
+                            sb.Append(str);
+                        }
+                        else
+                        {
+                            sb.Append(current_word);
+                            sb.Append(symbol);
+                        }
+                        current_word = "";
+                    }
+                }
+                if (current_word.Length > 0)
+                {
+                    if (current_word.ToLower() == bad_word.ToLower())
+                    {
+                        sb.Append(str);
+                    }
+                    else
+                    {
+                        sb.Append(current_word);
+                    }
+                }
+                Console.WriteLine("Результат работы: ");
+                Console.WriteLine(sb.ToString());
             }
         }
     }
