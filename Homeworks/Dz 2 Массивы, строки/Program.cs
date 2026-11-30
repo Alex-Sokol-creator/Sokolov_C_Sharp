@@ -42,7 +42,12 @@ namespace Dz_2_Массивы__строки
                         }
                     }
                 }
-
+                if (min_num > max_num)
+                {
+                    int buffer = max_num;
+                    max_num = min_num;
+                    min_num = buffer;
+                }
                 int sum = 0;
                 for (int k = min_index + 1; k < max_index; k++)
                 {
@@ -133,8 +138,8 @@ namespace Dz_2_Массивы__строки
                         else
                         {
                             sb.Append(current_word);
-                            sb.Append(symbol);
                         }
+                        sb.Append(symbol);
                         current_word = "";
                     }
                 }
